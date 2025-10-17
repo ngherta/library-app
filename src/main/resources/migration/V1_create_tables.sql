@@ -1,0 +1,22 @@
+CREATE SEQUENCE USER_SEQ
+    START WITH 1
+    INCREMENT BY 1
+    CACHE 1;
+
+CREATE SEQUENCE BOOKS_SEQ
+    START WITH 1
+    INCREMENT BY 1
+    CACHE 1;
+
+CREATE TABLE USERS
+(
+    ID       NUMBER(36) default USER_SEQ.nextval NOT NULL PRIMARY KEY,
+    USERNAME VARCHAR(36)                         NOT NULL
+);
+
+CREATE TABLE BOOKS
+(
+    ID     NUMBER(36) default BOOKS_SEQ.nextval NOT NULL PRIMARY KEY,
+    TITLE  VARCHAR(36)                          NOT NULL,
+    AUTHOR VARCHAR(36)                          NOT NULL
+);
