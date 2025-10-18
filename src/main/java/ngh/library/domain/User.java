@@ -30,6 +30,10 @@ public class User {
     @Column(name = "USERNAME", nullable = false)
     private String username;
 
+    public User(String username) {
+        this.username = username;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

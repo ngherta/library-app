@@ -8,9 +8,10 @@ import java.util.List;
 public interface BookService {
     void createBook(CreateBookCommand command);
 
+    List<BookDto> findAll();
+
+    List<BookDto> findAllAvailable();
+
     List<BookDto> findAllByUserId(Long userId);
 
-    void borrow(Long bookId, Long userId);
-
-    void borrow(Long bookId, Long userId);
 }

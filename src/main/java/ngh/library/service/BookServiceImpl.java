@@ -28,6 +28,18 @@ class BookServiceImpl implements BookService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<BookDto> findAll() {
+        return mapper.mapList(bookRepository.findAll());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<BookDto> findAllAvailable() {
+        return mapper.mapList(bookRepository.findAllByBorrowedByUserIsNull());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<BookDto> findAllByUserId(Long userId) {
         return mapper.mapList(bookRepository.findAllByBorrowedByUserId(userId));
     }

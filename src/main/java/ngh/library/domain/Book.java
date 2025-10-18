@@ -24,7 +24,7 @@ import java.util.Optional;
 @Getter
 public class Book {
 
-    private static final String SEQ = "BOOK_SEQ";
+    private static final String SEQ = "book_seq";
 
     @Id
     @Column(name = "ID", unique = true, nullable = false)
@@ -54,6 +54,10 @@ public class Book {
 
     public boolean isBorrowed() {
         return getBorrowedByUser().isPresent();
+    }
+
+    public void restore() {
+        this.borrowedByUser = null;
     }
 
     @Override

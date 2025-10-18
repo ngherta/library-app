@@ -1,22 +1,26 @@
-CREATE SEQUENCE USER_SEQ
+-- Create sequences
+CREATE SEQUENCE user_seq
     START WITH 1
     INCREMENT BY 1
     CACHE 1;
 
-CREATE SEQUENCE BOOKS_SEQ
+CREATE SEQUENCE book_seq
     START WITH 1
     INCREMENT BY 1
     CACHE 1;
 
-CREATE TABLE USERS
+-- Create USERS table
+CREATE TABLE users
 (
-    ID       NUMBER(36) default USER_SEQ.nextval NOT NULL PRIMARY KEY,
-    USERNAME VARCHAR(36)                         NOT NULL
+    id       BIGINT DEFAULT nextval('user_seq') NOT NULL PRIMARY KEY,
+    username VARCHAR(36) NOT NULL
 );
-
-CREATE TABLE BOOKS
+drop table books;
+-- Create BOOKS table
+CREATE TABLE books
 (
-    ID     NUMBER(36) default BOOKS_SEQ.nextval NOT NULL PRIMARY KEY,
-    TITLE  VARCHAR(36)                          NOT NULL,
-    AUTHOR VARCHAR(36)                          NOT NULL
+    id     BIGINT DEFAULT nextval('book_seq') NOT NULL PRIMARY KEY,
+    title  VARCHAR(36) NOT NULL,
+    author VARCHAR(36) NOT NULL,
+    borrowed_by_user_id     BIGINT references users(id)
 );
